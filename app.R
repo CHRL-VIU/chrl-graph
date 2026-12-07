@@ -131,7 +131,7 @@ ui <- function(request) {
                                      wellPanel(class ="line_graph_container",
                                                uiOutput("snowNote"),
                                                plotlyOutput("plot_Snow", height = "40vh"),
-                                               radioButtons("cleanSnow", "Preform automated spike correction on Snow Depth?:", inline = T,
+                                               radioButtons("cleanSnow", "Perform automated spike correction on Snow Depth?:", inline = T,
                                                             c("Yes" = "yes",
                                                               "No" = "no"))),
                                      
