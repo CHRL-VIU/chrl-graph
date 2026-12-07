@@ -143,10 +143,7 @@ output$plot_Snow <- renderPlotly({
   sql_cols <- get_db_vars(input$preset_site, preset_vars)
   
   # Select snow variable
-  if (input$preset_site == "uppercruickshank") {
-    snow_col <- sql_cols[["Snow Water Equivalent (mm)"]]
-    snow_name <- "Snow Water Equivalent (mm)"
-  } else if (input$preset_site == "placeglacier") {
+  if (input$preset_site == "placeglacier") {
     snow_col <- NULL
     snow_name <- "Snow Depth (cm)"
   } else {
@@ -179,7 +176,7 @@ output$plot_Snow <- renderPlotly({
   
   # Apply spike correction where appropriate
   if (input$cleanSnow == "yes" &&
-      !input$preset_site %in% c("uppercruickshank", "placeglacier")) {
+      !input$preset_site %in% c("placeglacier")) {
     
     df <- spike_clean(
       df, "DateTime", "snow",
@@ -210,13 +207,7 @@ output$plot_Snow <- renderPlotly({
 output$snowNote <- renderUI({
   req(input$preset_site)
   
-  if (input$preset_site == "uppercruickshank") {
-    tags$p(
-      tags$b("Note: Snow depth measurements are currently unavailable at this station. Snow Water Equivalent (SWE) is displayed as an alternative measure."),
-      style = "color: red; margin-bottom: 10px;"
-    )
-    
-  } else if (input$preset_site == "placeglacier") {
+  if (input$preset_site == "placeglacier") {
     tags$p(
       tags$b("Note: Snow depth measurements are currently unavailable at this station."),
       style = "color: red; margin-bottom: 10px;"

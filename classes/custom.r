@@ -87,17 +87,6 @@ output$slider <- renderUI({
   conn <- do.call(DBI::dbConnect, args)
   on.exit(DBI::dbDisconnect(conn))
   
-  # # CRUICK HOTFIX
-  # table_name <- if (
-  #   input$custom_site == "uppercruickshank" &&
-  #   !is.null(input$custom_var) &&
-  #   "Snow Water Equivalent (mm)" %in% input$custom_var
-  # ) {
-  #   paste0("qaqc_", input$custom_site)
-  # } else {
-  #   paste0("clean_", input$custom_site)
-  # }
-  
   # Always use clean data
   table_name <- paste0("clean_", input$custom_site)
   
